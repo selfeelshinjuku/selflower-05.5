@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>セルフラワー | Self Flower</title>
+    <meta
+      name="description"
+      content="今の自分を知り、労わり、育むためのセルフケア体験「セルフラワー」"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <div class="top-links">
+        <a class="home-link" href="https://selfeel.net/" target="_blank" rel="noopener noreferrer">
+          セルフィール新宿のホームページへ戻る
+        </a>
+      </div>
+
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">SELF FLOWER</p>
+          <h1>今の自分を映す、<br />やさしい花。</h1>
+          <p class="hero-text">
+            セルフラワーは、色とことばを通して、今の自分を見つめるセルフケア体験です。<br />
+            占いではなく、今を知り、労わり、育み、なりたい自分の方向を見つけるための時間をつくります。
+          </p>
+          <div class="hero-actions">
+            <button id="startButton" class="primary-button">はじめる</button>
+            <a class="secondary-link" href="https://selfeel.net/" target="_blank" rel="noopener noreferrer">
+              セルフィール新宿へ戻る
+            </a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-card">
+            <img src="./assets/hero-boy-flower.png" alt="セルフラワーの世界観イメージ" />
+          </div>
+          <div class="hero-badge">
+            <img src="./assets/flower-icon.png" alt="セルフラワーアイコン" />
+            <span>今のわたしを知る</span>
+          </div>
+        </div>
+      </header>
+
+      <section class="intro-strip">
+        <article class="intro-card">
+          <h2>今の自分を知る</h2>
+          <p>色を選び、花の様子を見つめることで、言葉になる前の気持ちにも気づきやすくなります。</p>
+        </article>
+        <article class="intro-card">
+          <h2>自分を労わる</h2>
+          <p>今の状態に合わせて、無理のない労わり方と、寄り添う色や香りを受け取れます。</p>
+        </article>
+        <article class="intro-card">
+          <h2>なりたい方向を育てる</h2>
+          <p>今の自分を否定せずに、これから育てたい感覚や、向かいたい方向を見つけていきます。</p>
+        </article>
+      </section>
+
+      <main class="app-layout">
+        <section class="app-panel">
+          <div class="panel-header">
+            <div>
+              <p class="panel-label">GUIDE</p>
+              <h2 id="panelTitle">花を選ぶ</h2>
+            </div>
+            <div class="progress-wrap" aria-label="進行状況">
+              <span id="progressText">1 / 5</span>
+              <div class="progress-bar">
+                <div id="progressValue" class="progress-value"></div>
+              </div>
+            </div>
+          </div>
+
+          <div id="previewArea" class="preview-area"></div>
+
+          <div class="question-copy">
+            <h3 id="questionTitle"></h3>
+            <p id="questionDescription"></p>
+          </div>
+
+          <div id="optionsArea" class="options-grid"></div>
+
+          <div class="panel-actions">
+            <button id="backButton" class="secondary-button" type="button">戻る</button>
+          </div>
+        </section>
+
+        <aside class="side-panel">
+          <div class="side-card">
+            <img src="./assets/flower-botanical.png" alt="セルフラワーの花" />
+            <h3>セルフラワーとは</h3>
+            <p>
+              今の状態を、良い・悪いで決めずに見つめるための花です。
+              選んだ色や答えから、今のわたし・労わり方・育みたい方向を、やさしく返します。
+            </p>
+          </div>
+
+          <div class="side-card note-card">
+            <h3>この体験について</h3>
+            <p>
+              セルフラワーは、自己理解とセルフケアのための体験です。医療的な診断や治療を行うものではありません。
+            </p>
+          </div>
+
+          <div class="side-card flow-card">
+            <h3>体験の流れ</h3>
+            <ol>
+              <li>花の色を選ぶ</li>
+              <li>花の様子を見つめる</li>
+              <li>心身の感覚を知る</li>
+              <li>労わり方を見つける</li>
+              <li>育てたい方向を受け取る</li>
+            </ol>
+          </div>
+        </aside>
+      </main>
+
+      <section class="lp-section">
+        <div class="section-heading">
+          <p class="eyebrow">FOR WHO</p>
+          <h2>こんな時に向いています</h2>
+        </div>
+        <div class="lp-grid">
+          <article class="lp-card">
+            <h3>気持ちはあるのに、言葉にならない時</h3>
+            <p>色から入ることで、考えすぎずに今の自分へ近づけます。</p>
+          </article>
+          <article class="lp-card">
+            <h3>自分を責めずに整えたい時</h3>
+            <p>分析より先に、今の自分に合う労わり方を受け取りやすくなります。</p>
+          </article>
+          <article class="lp-card">
+            <h3>これからの自分の方向を知りたい時</h3>
+            <p>今の状態を否定せずに、育てたい感覚を見つけるきっかけになります。</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="lp-section soft-section">
+        <div class="section-heading">
+          <p class="eyebrow">VALUE</p>
+          <h2>セルフラワーが大切にしていること</h2>
+        </div>
+        <div class="value-copy">
+          <p>セルフラワーは、未来を当てるものではありません。</p>
+          <p>今の自分を見つめ、自分に合う労わり方を見つけ、これから育てたい方向を受け取るための時間です。</p>
+          <p>色や香りは、正解を決めるためではなく、自分を知る入口として寄り添います。</p>
+        </div>
+      </section>
+
+      <footer class="page-footer">
+        <a class="primary-button footer-home-button" href="https://selfeel.net/" target="_blank" rel="noopener noreferrer">
+          セルフィール新宿のホームページに戻る
+        </a>
+      </footer>
+    </div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
