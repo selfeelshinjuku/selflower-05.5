@@ -1,163 +1,581 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>セルフラワー | Self Flower</title>
-    <meta
-      name="description"
-      content="今の自分を知り、労わり、育むためのセルフケア体験「セルフラワー」"
-    />
-    <link rel="stylesheet" href="./styles.css" />
-  </head>
-  <body>
-    <div class="page-shell">
-      <div class="top-links">
-        <a class="home-link" href="https://selfeel.net/" target="_blank" rel="noopener noreferrer">
-          セルフィール新宿のホームページへ戻る
-        </a>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>セルフラワー｜セルフィール新宿</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f0e1; --card:#fffdf8; --ink:#4a3a2e; --brown:#5b4636; --brown2:#7a5f4a;
+  --sand:#e3b96f; --sand-soft:#f3e3c2; --line:#e7dcc4; --muted:#8a7663;
+  --pink:#f78fb3; --orange:#ff9f43; --yellow:#f5c542; --green:#6bcb77;
+  --sky:#5bc0eb; --blue:#5b8def; --purple:#a78bfa;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Kaku Gothic New",sans-serif;line-height:1.85;font-size:16px;-webkit-text-size-adjust:100%}
+h1,h2,h3,.mincho{font-family:"Shippori Mincho",serif}
+button,[role="button"]{min-height:44px}
+.wrap{max-width:680px;margin:0 auto;padding:0 18px 56px}
+img{max-width:100%;display:block}
+
+/* HERO */
+.hero{text-align:center;padding:34px 0 8px}
+.hero .kicker{font-size:.82rem;letter-spacing:.22em;color:var(--brown2);margin:0 0 6px}
+.hero h1{font-size:2.35rem;margin:0 0 4px;color:var(--brown);letter-spacing:.08em;font-weight:700}
+.hero .sub-en{font-size:.8rem;letter-spacing:.3em;color:var(--muted);margin:0 0 20px;text-transform:uppercase}
+.hero-photo{width:min(300px,78vw);margin:0 auto;border-radius:24px;overflow:hidden;box-shadow:0 10px 30px rgba(91,70,54,.16);border:4px solid #fff}
+.hero-photo img{width:100%;height:auto}
+.speech{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin:22px auto 0;text-align:left;position:relative;box-shadow:0 4px 16px rgba(91,70,54,.06)}
+.speech::before{content:"";position:absolute;top:-9px;left:50%;transform:translateX(-50%) rotate(45deg);width:16px;height:16px;background:var(--card);border-left:1px solid var(--line);border-top:1px solid var(--line)}
+.speech .who{font-family:"Shippori Mincho",serif;font-weight:700;color:var(--brown);font-size:.95rem;margin:0 0 6px}
+.speech p{margin:0;font-size:.96rem}
+.lead{margin:20px 4px 0;font-size:.98rem;text-align:left}
+.lead strong{color:var(--brown)}
+.note-box{margin:18px 0 0;background:#fdf6e3;border:1px dashed var(--sand);border-radius:14px;padding:14px 18px;font-size:.88rem;text-align:left}
+.note-box p{margin:0}
+
+/* PETAL GUIDE */
+.guide{margin:30px 0 0;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 20px;box-shadow:0 4px 16px rgba(91,70,54,.05)}
+.guide h2{font-size:1.2rem;color:var(--brown);margin:0 0 6px;text-align:center}
+.guide .g-lead{font-size:.9rem;text-align:center;margin:0 0 16px;color:var(--brown2)}
+.guide-flower{width:110px;margin:0 auto 14px}
+.petal-list{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;margin:0;padding:0;list-style:none}
+.petal-list li{display:flex;align-items:center;gap:9px;font-size:.9rem;padding:6px 4px}
+.dot{width:18px;height:18px;border-radius:50% 50% 50% 4px;flex:none;border:1px solid rgba(91,70,54,.15);transform:rotate(45deg)}
+@media(max-width:420px){.petal-list{grid-template-columns:1fr}}
+
+/* BUTTONS */
+.btn{display:block;width:100%;border:none;cursor:pointer;border-radius:999px;padding:15px 20px;font-size:1.02rem;font-weight:700;font-family:inherit;text-align:center;text-decoration:none;transition:transform .15s,opacity .15s}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--brown);color:#fff;box-shadow:0 6px 18px rgba(91,70,54,.25)}
+.btn-ghost{background:transparent;color:var(--brown);border:1.5px solid var(--brown)}
+.btn-sand{background:var(--sand);color:var(--brown)}
+.start-wrap{margin:26px 0 0}
+.start-note{text-align:center;font-size:.83rem;color:var(--muted);margin:10px 0 0}
+
+/* QUIZ */
+#quiz{display:none;margin-top:34px}
+.progress-head{display:flex;justify-content:space-between;align-items:baseline;font-size:.85rem;color:var(--brown2);margin-bottom:8px}
+.progress-head .qcount{font-family:"Shippori Mincho",serif;font-weight:700;color:var(--brown);font-size:1rem}
+.progress-track{height:8px;background:#eadfc6;border-radius:99px;overflow:hidden;margin-bottom:20px}
+.progress-bar{height:100%;background:linear-gradient(90deg,var(--sand),#d99a4e);border-radius:99px;width:0%;transition:width .5s ease}
+.live-flower{display:flex;justify-content:center;margin:4px 0 10px}
+.live-flower svg{width:150px;height:150px}
+.live-caption{text-align:center;font-size:.83rem;color:var(--muted);margin:0 0 18px;min-height:1.6em}
+.q-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px 22px;box-shadow:0 4px 16px rgba(91,70,54,.06)}
+.q-aspect{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.08em;padding:4px 12px;border-radius:99px;color:#fff;margin-bottom:12px}
+.q-card h2{font-size:1.3rem;color:var(--brown);margin:0 0 6px;line-height:1.6}
+.q-sub{font-size:.9rem;color:var(--brown2);margin:0 0 20px}
+.options{display:flex;flex-direction:column;gap:10px}
+.opt{width:100%;text-align:left;background:#fdf8ec;border:1.5px solid var(--line);border-radius:14px;padding:14px 18px;font-size:1rem;font-family:inherit;color:var(--ink);cursor:pointer;display:flex;align-items:center;gap:12px;transition:background .15s,color .15s;-webkit-tap-highlight-color:transparent;outline:none}
+.opt:focus-visible{outline:2px dashed var(--brown2);outline-offset:3px}
+.opt .o-dot{width:18px;height:18px;border-radius:50%;flex:none;background:#e9dfc9;position:relative}
+.opt.picked{background:var(--brown);border-color:var(--brown);color:#fff;font-weight:700}
+.opt.picked .o-dot{background:#fff}
+.opt.picked .o-dot::after{content:"✓";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1;color:var(--brown);font-weight:700}
+.back-link{display:block;margin:16px auto 0;background:none;border:none;color:var(--muted);font-size:.88rem;cursor:pointer;font-family:inherit;text-decoration:underline;text-underline-offset:3px;padding:10px 16px}
+
+/* BLOOMING */
+#blooming{display:none;text-align:center;padding:60px 0}
+#blooming svg{width:170px;height:170px;margin:0 auto;animation:bloomspin 2.6s ease forwards}
+@keyframes bloomspin{0%{transform:scale(.4) rotate(-30deg);opacity:.3}60%{transform:scale(1.06) rotate(6deg);opacity:1}100%{transform:scale(1) rotate(0)}}
+#blooming p{font-family:"Shippori Mincho",serif;color:var(--brown);font-size:1.1rem;margin:18px 0 0}
+@media(prefers-reduced-motion:reduce){#blooming svg{animation:none}html{scroll-behavior:auto}}
+
+/* RESULT */
+#result{display:none;margin-top:10px}
+.result-head{text-align:center;padding-top:26px}
+.result-head .kicker{font-size:.82rem;letter-spacing:.2em;color:var(--brown2);margin:0}
+.result-head h2{font-size:1.65rem;color:var(--brown);margin:6px 0 4px}
+.first-impression{font-family:"Shippori Mincho",serif;font-size:1.08rem;color:var(--brown);margin:10px 8px 0;line-height:1.9}
+.big-flower{display:flex;justify-content:center;margin:14px 0 4px}
+.big-flower svg{width:min(320px,84vw);height:auto;filter:drop-shadow(0 8px 20px rgba(91,70,54,.12))}
+.flower-caption{text-align:center;font-size:.85rem;color:var(--muted);margin:0 0 8px}
+.readings{margin-top:26px}
+.readings>h3,.section-title{font-size:1.25rem;color:var(--brown);text-align:center;margin:0 0 6px}
+.section-lead{text-align:center;font-size:.9rem;color:var(--brown2);margin:0 0 18px}
+.reading-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:14px;box-shadow:0 3px 12px rgba(91,70,54,.05)}
+.reading-top{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin-bottom:10px}
+.reading-top .dot{width:22px;height:22px}
+.reading-top h4{font-family:"Shippori Mincho",serif;font-size:1.12rem;color:var(--brown);margin:0;flex:1 1 auto;min-width:9em;word-break:keep-all;overflow-wrap:normal;line-height:1.5}
+.state-tag{font-size:.75rem;font-weight:700;padding:4px 11px;border-radius:99px;white-space:nowrap}
+.reading-card p{margin:0 0 10px;font-size:.95rem}
+.care{background:#fdf6e3;border-radius:12px;padding:12px 15px;font-size:.9rem}
+.care .care-label{font-weight:700;color:var(--brown);font-size:.8rem;letter-spacing:.06em;display:block;margin-bottom:3px}
+.care p{margin:0;font-size:.9rem}
+
+/* ACTION + CLOSING */
+.action-card{margin-top:28px;background:linear-gradient(160deg,#fdf3da,#fbeed3);border:1.5px solid var(--sand);border-radius:20px;padding:26px 22px;text-align:center}
+.action-card .a-kicker{font-size:.8rem;letter-spacing:.18em;color:var(--brown2);margin:0 0 8px;font-weight:700}
+.action-card .a-text{font-family:"Shippori Mincho",serif;font-size:1.2rem;color:var(--brown);margin:0;line-height:1.9;font-weight:600}
+.action-card .a-sub{font-size:.88rem;margin:12px 0 0;color:var(--brown2)}
+.closing{margin-top:28px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px 22px;box-shadow:0 4px 16px rgba(91,70,54,.05)}
+.closing-flex{display:flex;gap:16px;align-items:flex-start}
+.closing-img{width:104px;flex:none;border-radius:14px;overflow:hidden;border:2px solid #fff;box-shadow:0 4px 12px rgba(91,70,54,.12)}
+.closing-img img{width:100%;height:auto}
+.closing .who{font-family:"Shippori Mincho",serif;font-weight:700;color:var(--brown);margin:0 0 6px;font-size:.95rem}
+.closing p{margin:0;font-size:.94rem}
+@media(max-width:480px){.closing-flex{flex-direction:column;align-items:center;text-align:left}.closing-img{width:130px}}
+.salon{margin-top:30px;text-align:center}
+.salon p{font-size:.93rem;margin:0 0 16px}
+.salon .btn{margin-bottom:12px}
+.retry-wrap{margin-top:22px;text-align:center}
+footer{margin-top:44px;text-align:center;font-size:.78rem;color:var(--muted)}
+footer p{margin:4px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ===== TOP ===== -->
+  <section id="top">
+    <div class="hero">
+      <p class="kicker">セルフィール新宿</p>
+      <h1>セルフラワー</h1>
+      <p class="sub-en">Selflower</p>
+      <div class="hero-photo">
+        <img src="assets/minifuji-with-flower.jpg" alt="虹色の花を持つミニふじくん">
       </div>
-
-      <header class="hero">
-        <div class="hero-copy">
-          <p class="eyebrow">SELF FLOWER</p>
-          <h1>今の自分を映す、<br />やさしい花。</h1>
-          <p class="hero-text">
-            セルフラワーは、色とことばを通して、今の自分を見つめるセルフケア体験です。<br />
-            占いではなく、今を知り、労わり、育み、なりたい自分の方向を見つけるための時間をつくります。
-          </p>
-          <div class="hero-actions">
-            <button id="startButton" class="primary-button">はじめる</button>
-            <a class="secondary-link" href="https://selfeel.net/" target="_blank" rel="noopener noreferrer">
-              セルフィール新宿へ戻る
-            </a>
-          </div>
-        </div>
-        <div class="hero-visual">
-          <div class="hero-card">
-            <img src="./assets/hero-boy-flower.png" alt="セルフラワーの世界観イメージ" />
-          </div>
-          <div class="hero-badge">
-            <img src="./assets/flower-icon.png" alt="セルフラワーアイコン" />
-            <span>今のわたしを知る</span>
-          </div>
-        </div>
-      </header>
-
-      <section class="intro-strip">
-        <article class="intro-card">
-          <h2>今の自分を知る</h2>
-          <p>色を選び、花の様子を見つめることで、言葉になる前の気持ちにも気づきやすくなります。</p>
-        </article>
-        <article class="intro-card">
-          <h2>自分を労わる</h2>
-          <p>今の状態に合わせて、無理のない労わり方と、寄り添う色や香りを受け取れます。</p>
-        </article>
-        <article class="intro-card">
-          <h2>なりたい方向を育てる</h2>
-          <p>今の自分を否定せずに、これから育てたい感覚や、向かいたい方向を見つけていきます。</p>
-        </article>
-      </section>
-
-      <main class="app-layout">
-        <section class="app-panel">
-          <div class="panel-header">
-            <div>
-              <p class="panel-label">GUIDE</p>
-              <h2 id="panelTitle">花を選ぶ</h2>
-            </div>
-            <div class="progress-wrap" aria-label="進行状況">
-              <span id="progressText">1 / 5</span>
-              <div class="progress-bar">
-                <div id="progressValue" class="progress-value"></div>
-              </div>
-            </div>
-          </div>
-
-          <div id="previewArea" class="preview-area"></div>
-
-          <div class="question-copy">
-            <h3 id="questionTitle"></h3>
-            <p id="questionDescription"></p>
-          </div>
-
-          <div id="optionsArea" class="options-grid"></div>
-
-          <div class="panel-actions">
-            <button id="backButton" class="secondary-button" type="button">戻る</button>
-          </div>
-        </section>
-
-        <aside class="side-panel">
-          <div class="side-card">
-            <img src="./assets/flower-botanical.png" alt="セルフラワーの花" />
-            <h3>セルフラワーとは</h3>
-            <p>
-              今の状態を、良い・悪いで決めずに見つめるための花です。
-              選んだ色や答えから、今のわたし・労わり方・育みたい方向を、やさしく返します。
-            </p>
-          </div>
-
-          <div class="side-card note-card">
-            <h3>この体験について</h3>
-            <p>
-              セルフラワーは、自己理解とセルフケアのための体験です。医療的な診断や治療を行うものではありません。
-            </p>
-          </div>
-
-          <div class="side-card flow-card">
-            <h3>体験の流れ</h3>
-            <ol>
-              <li>花の色を選ぶ</li>
-              <li>花の様子を見つめる</li>
-              <li>心身の感覚を知る</li>
-              <li>労わり方を見つける</li>
-              <li>育てたい方向を受け取る</li>
-            </ol>
-          </div>
-        </aside>
-      </main>
-
-      <section class="lp-section">
-        <div class="section-heading">
-          <p class="eyebrow">FOR WHO</p>
-          <h2>こんな時に向いています</h2>
-        </div>
-        <div class="lp-grid">
-          <article class="lp-card">
-            <h3>気持ちはあるのに、言葉にならない時</h3>
-            <p>色から入ることで、考えすぎずに今の自分へ近づけます。</p>
-          </article>
-          <article class="lp-card">
-            <h3>自分を責めずに整えたい時</h3>
-            <p>分析より先に、今の自分に合う労わり方を受け取りやすくなります。</p>
-          </article>
-          <article class="lp-card">
-            <h3>これからの自分の方向を知りたい時</h3>
-            <p>今の状態を否定せずに、育てたい感覚を見つけるきっかけになります。</p>
-          </article>
-        </div>
-      </section>
-
-      <section class="lp-section soft-section">
-        <div class="section-heading">
-          <p class="eyebrow">VALUE</p>
-          <h2>セルフラワーが大切にしていること</h2>
-        </div>
-        <div class="value-copy">
-          <p>セルフラワーは、未来を当てるものではありません。</p>
-          <p>今の自分を見つめ、自分に合う労わり方を見つけ、これから育てたい方向を受け取るための時間です。</p>
-          <p>色や香りは、正解を決めるためではなく、自分を知る入口として寄り添います。</p>
-        </div>
-      </section>
-
-      <footer class="page-footer">
-        <a class="primary-button footer-home-button" href="https://selfeel.net/" target="_blank" rel="noopener noreferrer">
-          セルフィール新宿のホームページに戻る
-        </a>
-      </footer>
+      <div class="speech">
+        <p class="who">ミニふじくんです</p>
+        <p>こんにちは。予約コンシェルジュのミニふじくんです。今日は、今のあなたの状態を「花の姿」で映してみるお手伝いをしますね。よかったら、肩の力を抜いて、気軽に答えてみてください。</p>
+      </div>
+      <p class="lead">セルフラワーは、<strong>セルフ（自分）＋フラワー（花）</strong>。今の自分がどんな状態なのかを、点数や判定ではなく、<strong>一輪の花の姿</strong>でそっと眺めてみるための小さな時間です。花びら一枚一枚が、今のあなたの側面を映します。</p>
+      <div class="note-box">
+        <p>これは診断でも占いでもありません。正解も、比べるものもありません。どの花も、その人だけの大切な花です。答えながら「ああ、今のわたしはこんな感じなんだな」と気づくことが、自分を労わる第一歩になればうれしいです。</p>
+      </div>
     </div>
 
-    <script type="module" src="./app.js"></script>
-  </body>
+    <div class="guide">
+      <h2>花びらが映す、8つの側面</h2>
+      <p class="g-lead">質問は8つ。答えるたびに、花びらが1枚ずつ色づいていきます。</p>
+      <div class="guide-flower">
+        <img src="assets/selflower-flower-head.jpg" alt="8色の花びらを持つセルフラワーの花">
+      </div>
+      <ul class="petal-list" id="petalList"></ul>
+    </div>
+
+    <div class="start-wrap">
+      <button class="btn btn-primary" id="startBtn" type="button">花を咲かせてみる</button>
+      <p class="start-note">所要時間は1〜2分ほどです。途中でやめても大丈夫ですよ。</p>
+    </div>
+  </section>
+
+  <!-- ===== QUIZ ===== -->
+  <section id="quiz" aria-live="polite">
+    <div class="progress-head">
+      <span class="qcount" id="qCount">質問 1 / 8</span>
+      <span id="qPct">0%</span>
+    </div>
+    <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+    <div class="live-flower" id="liveFlower"></div>
+    <p class="live-caption" id="liveCaption">あなたの花は、まだつぼみです</p>
+    <div class="q-card">
+      <span class="q-aspect" id="qAspect"></span>
+      <h2 id="qText"></h2>
+      <p class="q-sub" id="qSub"></p>
+      <div class="options" id="options"></div>
+    </div>
+    <button class="back-link" id="backBtn" type="button" style="display:none">← 前の質問にもどる</button>
+  </section>
+
+  <!-- ===== BLOOMING ===== -->
+  <section id="blooming">
+    <div id="bloomSvg"></div>
+    <p>あなたの花が、咲いています…</p>
+  </section>
+
+  <!-- ===== RESULT ===== -->
+  <section id="result">
+    <div class="result-head">
+      <p class="kicker">あなたの花が咲きました</p>
+      <h2>今のあなたの花</h2>
+      <p class="first-impression" id="firstImpression"></p>
+    </div>
+    <div class="big-flower" id="bigFlower"></div>
+    <p class="flower-caption">花びらの色の濃さと大きさは、今のあなたの答えを映しています。<br>どの花びらも、あなたの大切な一部です。</p>
+
+    <div class="readings">
+      <h3>花びらからのメッセージ</h3>
+      <p class="section-lead">一枚ずつ、ゆっくり読んでみてください。</p>
+      <div id="readingCards"></div>
+    </div>
+
+    <div class="action-card">
+      <p class="a-kicker">今日のあなたへの、ちいさな労りアクション</p>
+      <p class="a-text" id="todayAction"></p>
+      <p class="a-sub">大きなことでなくて大丈夫です。小さな一歩が、花へのお水になります。</p>
+    </div>
+
+    <div class="closing">
+      <div class="closing-flex">
+        <div class="closing-img"><img src="assets/selflower-flower.jpg" alt="茎と葉のついたセルフラワーの花"></div>
+        <div>
+          <p class="who">ミニふじくんから</p>
+          <p id="fujiMessage"></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="salon">
+      <p>花に、ゆっくりお水をあげるような時間を。<br>からだとこころをほぐすお手伝いは、セルフィール新宿でもお待ちしていますね。</p>
+      <a class="btn btn-primary" href="https://ws.formzu.net/sfgen/S30830921/" target="_blank" rel="noopener">予約フォームはこちら</a>
+      <a class="btn btn-ghost" href="https://selfeel-2026.jimdofree.com/" target="_blank" rel="noopener">セルフィール新宿のサイトを見る</a>
+    </div>
+
+    <div class="retry-wrap">
+      <button class="btn btn-sand" id="retryBtn" type="button" style="max-width:320px;margin:0 auto">もう一度やってみる</button>
+    </div>
+  </section>
+
+  <footer>
+    <p>セルフラワー｜セルフィール新宿</p>
+    <p>花の姿は、その日その時のもの。季節が移るように、あなたの花も少しずつ変わっていきます。</p>
+  </footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+/* ---------- Data: 8 aspects / petals ---------- */
+var ASPECTS = [
+  {
+    name:"からだの元気", color:"#f78fb3", deep:"#e56b96", pale:"#fbd3e0",
+    q:"からだの調子は、どうですか？",
+    sub:"今朝起きた時や、今この瞬間のからだの感じを思い浮かべてみてください。",
+    options:["軽やかで、元気に動けています","まあまあ、動けています","少し重たい感じがします","今はゆっくり休みたい気分です"],
+    state:["いきいきと開いています","やさしく開いています","静かに開いています","お休みしながら開いています"],
+    empathy:"毎日を支えてくれている、あなたのからだ。その声に気づいてあげられたこと自体が、もう労りの始まりかもしれません。",
+    readHigh:"からだに軽やかさがあるようです。その調子は、あなたが日々を丁寧に過ごしてきた積み重ねの表れかもしれませんね。",
+    readLow:"からだが「少し休ませて」と小さく伝えているのかもしれません。それは、あなたがこれまで一生懸命に動いてきた証でもあります。",
+    careHigh:"今日の軽やかさを味わいながら、軽く伸びをしたり、深呼吸をしたりしてみてください。",
+    careLow:"温かい飲み物を一杯ゆっくり飲んで、からだを内側から温めてあげてください。",
+    action:"温かい飲み物を一杯、ゆっくり味わって飲んでみてください"
+  },
+  {
+    name:"休息", color:"#ff9f43", deep:"#e07f1f", pale:"#ffd9ae",
+    q:"昨夜は、よく眠れましたか？",
+    sub:"眠りの長さよりも、「休めたな」と感じられたかどうかで大丈夫です。",
+    options:["ぐっすり眠れて、すっきりしています","まあまあ眠れました","眠りが浅かった気がします","今は眠りをお休み充電中です"],
+    state:["いきいきと開いています","やさしく開いています","静かに開いています","お休みしながら開いています"],
+    empathy:"眠りは、一日の終わりに自分へ贈る休息の時間。うまく眠れない日があっても、それは自然なことです。",
+    readHigh:"休息があなたを支えてくれているようです。眠りの中で、からだもこころも静かに整っていたのかもしれません。",
+    readLow:"眠りが少し静かな時期のようです。夜に考えごとが浮かぶのは、それだけ日中を真剣に過ごしているからかもしれませんね。",
+    careHigh:"今夜も同じくらいの時間に布団に入って、この休息のリズムを大切にしてあげてください。",
+    careLow:"今夜は寝る少し前に画面を閉じて、明かりを少し落として過ごしてみてください。",
+    action:"今夜、寝る前のひとときは明かりを少し落として、静かに過ごしてみてください"
+  },
+  {
+    name:"気持ちの明るさ", color:"#f5c542", deep:"#d9a416", pale:"#fbe49a",
+    q:"気持ちは、明るい方ですか？",
+    sub:"大きな喜びでなくても、小さな「いいな」を感じられたかどうかで大丈夫です。",
+    options:["明るくて、笑顔が自然に出ます","穏やかに過ごせています","少し曇り空のような気分です","今は静かに過ごしたい気分です"],
+    state:["いきいきと開いています","やさしく開いています","静かに開いています","お休みしながら開いています"],
+    empathy:"気持ちには晴れの日も曇りの日もあります。どんな空模様の日も、あなたらしい大切な一日です。",
+    readHigh:"気持ちに明るさがあるようです。その明るさは、周りの人の心までそっと温めているかもしれません。",
+    readLow:"気持ちが静かなトーンの時期のようです。無理に明るくしなくても大丈夫。静かな時間にも、やさしい意味があります。",
+    careHigh:"今日感じた小さな「いいな」を、心の中でそっと数えてみてください。",
+    careLow:"好きな音楽を1曲、目を閉じて聴いてみてください。気持ちが少しほぐれるかもしれません。",
+    action:"好きな音楽を1曲、目を閉じてゆっくり聴いてみてください"
+  },
+  {
+    name:"こころの余裕", color:"#6bcb77", deep:"#43a34e", pale:"#bfecc4",
+    q:"最近、ほっとする時間はありましたか？",
+    sub:"お茶を飲む数分でも、空を見上げるひとときでも構いません。",
+    options:["ほっとする時間を大切にできています","時々、ほっとできています","あまり取れていない気がします","今はほっとする時間をお探し中です"],
+    state:["いきいきと開いています","やさしく開いています","静かに開いています","お休みしながら開いています"],
+    empathy:"ほっとする時間は、ぜいたくではなく、毎日を続けるための大切なお水のようなものです。",
+    readHigh:"こころに余裕のスペースがあるようです。その余白が、あなたのやさしさや柔軟さを育てているのかもしれません。",
+    readLow:"ほっとする時間が少し静かなようです。それだけ、毎日を精一杯に過ごしてこられたのかもしれませんね。",
+    careHigh:"そのほっとする時間を、今日もほんの少しだけ確保してあげてください。",
+    careLow:"今日、たった3分でいいので、何もしない時間を自分に贈ってみてください。",
+    action:"今日、3分だけ何もしない時間を、自分に贈ってみてください"
+  },
+  {
+    name:"めぐり・栄養", color:"#5bc0eb", deep:"#2f97c4", pale:"#b8e4f7",
+    q:"食事は、楽しめていますか？",
+    sub:"量や内容ではなく、「おいしいな」と感じながら食べられているかで大丈夫です。",
+    options:["おいしく、楽しく食べられています","まあまあ食べられています","あまり味わえていない気がします","今は食をお休みモードで整え中です"],
+    state:["いきいきと開いています","やさしく開いています","静かに開いています","お休みしながら開いています"],
+    empathy:"食べることは、自分を大切にする一番身近な方法の一つ。忙しい中でも、あなたは毎日がんばって自分を養ってきました。",
+    readHigh:"食事を楽しむ余裕があるようです。味わう時間は、からだへの感謝の時間でもありますね。",
+    readLow:"食事を味わう余裕が少し静かな時期のようです。忙しさの中で、それでも毎日食べ続けてきたこと自体が立派なことです。",
+    careHigh:"次の一食は、最初の一口だけでもゆっくり味わってみてください。",
+    careLow:"今日の一食に、温かい汁物や飲み物を一つ添えてみてください。ほっとするかもしれません。",
+    action:"今日の一食に、温かい汁物や飲み物を一つ添えてみてください"
+  },
+  {
+    name:"人とのつながり", color:"#5b8def", deep:"#3565c9", pale:"#b9d0fa",
+    q:"誰かと笑い合う時間は、ありましたか？",
+    sub:"短い会話や、メッセージのやり取りでも構いません。",
+    options:["笑い合える時間がたくさんありました","時々、笑い合えています","あまりなかった気がします","今は一人の時間を大切にしています"],
+    state:["いきいきと開いています","やさしく開いています","静かに開いています","お休みしながら開いています"],
+    empathy:"人とのつながりは、多い・少ないではなく、その人なりの心地よい距離感が大切です。一人の時間が好きなことも、立派な個性です。",
+    readHigh:"人とのつながりに温かさがあるようです。あなたの笑顔が、誰かの一日を明るくしているかもしれません。",
+    readLow:"つながりが静かな時期のようです。それは、自分と向き合う時間を大切にしている表れでもあります。無理に広げなくて大丈夫ですよ。",
+    careHigh:"笑い合えた相手に、心の中で「ありがとう」を伝えてみてください。",
+    careLow:"気が向いたら、大切な人に短いメッセージを一つ送ってみてください。それだけでも十分です。",
+    action:"大切な人に、短いメッセージを一つ送ってみてください"
+  },
+  {
+    name:"自分への優しさ", color:"#a78bfa", deep:"#7f5fd0", pale:"#ddd0fd",
+    q:"自分を労わる時間は、取れていますか？",
+    sub:"誰かのためではなく、自分のための時間のことです。",
+    options:["自分の時間を大切にできています","時々、労われています","あまり取れていない気がします","今は自分への優しさをお探し中です"],
+    state:["いきいきと開いています","やさしく開いています","静かに開いています","お休みしながら開いています"],
+    empathy:"いつも誰かのために動いている方ほど、自分のことは後回しになりがちです。今日この花と向き合っている時間も、立派な労りの時間ですよ。",
+    readHigh:"自分への優しさが育っているようです。自分を大切にできることは、周りへの優しさの源にもなります。",
+    readLow:"自分への優しさが、まだこれからお水をあげたい花びらのようです。今日このページを開いたこと自体が、その第一歩になっています。",
+    careHigh:"今日の労り時間を「よくやったね」と自分に声をかけて締めくくってみてください。",
+    careLow:"今日は鏡の中の自分に「いつもありがとう」と、心の中で伝えてみてください。",
+    action:"鏡の中の自分に「いつもありがとう」と、心の中で伝えてみてください"
+  },
+  {
+    name:"前を向く力", color:"#f2ede2", deep:"#c9bfa8", pale:"#faf7ef",
+    q:"これからへの気持ちは、どうですか？",
+    sub:"大きな目標でなくても、「明日はこんな日にしたいな」という小さな気持ちで大丈夫です。",
+    options:["前を向いて、楽しみな気持ちがあります","穏やかに前を向けています","少し立ち止まっている感じです","今は立ち止まって力をためています"],
+    state:["いきいきと開いています","やさしく開いています","静かに開いています","お休みしながら開いています"],
+    empathy:"前を向く力は、速く進むことではありません。立ち止まる時間も、花が根を張る大切な季節です。",
+    readHigh:"前を向く力に光があるようです。その小さな楽しみや希望が、あなたの毎日を静かに照らしているのかもしれません。",
+    readLow:"今は力をためる季節のようです。花も、咲く前には静かに準備をします。焦らなくて大丈夫ですよ。",
+    careHigh:"楽しみにしていることを一つ、手帳やメモに書き留めてみてください。",
+    careLow:"明日への小さな楽しみを一つだけ思い浮かべてみてください。温かいお茶一杯でも十分です。",
+    action:"明日の小さな楽しみを一つ、思い浮かべてみてください"
+  }
+];
+
+/* ---------- State ---------- */
+var answers = new Array(ASPECTS.length).fill(null);
+var current = 0;
+var advancing = false;
+
+/* ---------- Flower SVG builder ---------- */
+function petalPath(){
+  // teardrop petal pointing up, base at origin
+  return "M0,0 C -26,-18 -30,-58 0,-104 C 30,-58 26,-18 0,0 Z";
+}
+function buildFlowerSVG(scores, size, withStem){
+  // scores: array of 0..3 or null (null = uncolored bud)
+  var cx = 200, cy = withStem ? 185 : 200;
+  var parts = [];
+  parts.push('<svg viewBox="0 0 400 '+(withStem?430:400)+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="あなたのセルフラワーの花">');
+  if(withStem){
+    parts.push('<path d="M200,300 C 196,340 198,385 200,425" stroke="#7cb85c" stroke-width="13" fill="none" stroke-linecap="round"/>');
+    parts.push('<path d="M200,368 C 160,340 128,344 108,372 C 140,392 182,392 200,368 Z" fill="#8fce6e"/>');
+    parts.push('<path d="M200,382 C 240,354 272,358 292,386 C 260,406 218,406 200,382 Z" fill="#7cb85c"/>');
+  }
+  for(var i=0;i<8;i++){
+    var a = ASPECTS[i];
+    var s = scores[i];
+    var angle = i*45;
+    var scale, fill, opacity;
+    if(s === null || s === undefined){
+      scale = 0.62; fill = "#e9e0cd"; opacity = 0.75;
+    } else {
+      scale = [0.58, 0.72, 0.88, 1.0][s];
+      fill = s===0 ? a.pale : a.color;
+      opacity = [0.65, 0.82, 0.94, 1][s];
+    }
+    var glow = (s===3) ? ' style="filter:drop-shadow(0 0 7px '+a.color+')"' : '';
+    parts.push('<g transform="translate('+cx+','+cy+') rotate('+angle+') scale('+scale+')"'+glow+'>'
+      + '<path d="'+petalPath()+'" fill="'+fill+'" fill-opacity="'+opacity+'" stroke="rgba(91,70,54,0.14)" stroke-width="1.5"/>'
+      + '<circle cx="0" cy="-110" r="6.5" fill="#e3b96f" stroke="#c99b45" stroke-width="1"/>'
+      + '</g>');
+  }
+  parts.push('<circle cx="'+cx+'" cy="'+cy+'" r="27" fill="#e8a83e" stroke="#c9852a" stroke-width="2"/>');
+  parts.push('<circle cx="'+cx+'" cy="'+cy+'" r="18" fill="#f2bc57"/>');
+  parts.push('</svg>');
+  return parts.join("");
+}
+
+/* ---------- Guide list ---------- */
+var listEl = document.getElementById("petalList");
+ASPECTS.forEach(function(a){
+  var li = document.createElement("li");
+  var d = document.createElement("span"); d.className="dot"; d.style.background=a.color;
+  li.appendChild(d); li.appendChild(document.createTextNode(a.name));
+  listEl.appendChild(li);
+});
+
+/* ---------- Quiz rendering ---------- */
+var quizEl = document.getElementById("quiz");
+var liveFlowerEl = document.getElementById("liveFlower");
+var liveCaptionEl = document.getElementById("liveCaption");
+
+var CAPTIONS = [
+  "あなたの花は、まだつぼみです",
+  "1枚目の花びらが、色づきました",
+  "2枚の花びらが、寄り添っています",
+  "3枚の花びらが、開いてきました",
+  "半分の花びらが、色づきました",
+  "5枚の花びらが、やさしく開いています",
+  "6枚の花びらが、光を受けています",
+  "あと少しで、満開です",
+  "花びらがそろいました。まもなく咲きます"
+];
+
+function renderLive(){
+  liveFlowerEl.innerHTML = buildFlowerSVG(answers, 150, false);
+  var n = answers.filter(function(x){return x!==null;}).length;
+  liveCaptionEl.textContent = CAPTIONS[n];
+}
+
+function renderQuestion(){
+  var a = ASPECTS[current];
+  document.getElementById("qCount").textContent = "質問 " + (current+1) + " / 8";
+  var done = answers.filter(function(x){return x!==null;}).length;
+  document.getElementById("qPct").textContent = Math.round(done/8*100) + "%";
+  document.getElementById("progressBar").style.width = (done/8*100) + "%";
+  var aspectEl = document.getElementById("qAspect");
+  aspectEl.textContent = a.name;
+  aspectEl.style.background = a.deep;
+  document.getElementById("qText").textContent = a.q;
+  document.getElementById("qSub").textContent = a.sub;
+  var optWrap = document.getElementById("options");
+  optWrap.innerHTML = "";
+  a.options.forEach(function(label, idx){
+    var score = 3 - idx;
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "opt";
+    if(answers[current] === score) b.classList.add("picked");
+    var dot = document.createElement("span"); dot.className="o-dot";
+    b.appendChild(dot); b.appendChild(document.createTextNode(label));
+    b.addEventListener("click", function(){
+      if(advancing) return;
+      answers[current] = score;
+      var all = optWrap.querySelectorAll(".opt");
+      all.forEach(function(o){o.classList.remove("picked");});
+      b.classList.add("picked");
+      renderLive();
+      document.getElementById("progressBar").style.width = (answers.filter(function(x){return x!==null;}).length/8*100) + "%";
+      document.getElementById("qPct").textContent = Math.round(answers.filter(function(x){return x!==null;}).length/8*100) + "%";
+      advancing = true;
+      setTimeout(function(){
+        advancing = false;
+        if(current < 7){ current++; renderQuestion(); quizEl.scrollIntoView({behavior:"smooth", block:"start"}); }
+        else { finish(); }
+      }, 620);
+    });
+    optWrap.appendChild(b);
+  });
+  document.getElementById("backBtn").style.display = current>0 ? "block" : "none";
+  renderLive();
+}
+
+document.getElementById("backBtn").addEventListener("click", function(){
+  if(current>0){ current--; renderQuestion(); }
+});
+
+document.getElementById("startBtn").addEventListener("click", function(){
+  quizEl.style.display = "block";
+  renderQuestion();
+  quizEl.scrollIntoView({behavior:"smooth", block:"start"});
+});
+
+/* ---------- Result ---------- */
+function firstImpressionText(){
+  var sum = answers.reduce(function(t,x){return t+x;},0);
+  var high = answers.filter(function(x){return x>=2;}).length;
+  var low = answers.filter(function(x){return x<=1;}).length;
+  // find brightest petal name
+  var maxIdx = 0; answers.forEach(function(v,i){ if(v>answers[maxIdx]) maxIdx=i; });
+  if(sum >= 19){
+    return "色とりどりの花びらがのびやかに開いた、明るい花が咲きました。とくに「"+ASPECTS[maxIdx].name+"」の花びらが、やさしく光っています。";
+  } else if(high >= 4){
+    return "明るい色と穏やかな色が寄り添う、やさしい花が咲きました。どの花びらも、あなたらしいバランスで開いています。";
+  } else if(low >= 5){
+    return "静かな色合いの、つぼみのような花が咲きました。これからお水をもらって、少しずつ開いていく準備をしている花です。";
+  }
+  return "やさしい色が中心の、穏やかな花が咲きました。静かな花びらも、明るい花びらも、どちらも今のあなたの大切な姿です。";
+}
+
+function finish(){
+  quizEl.style.display = "none";
+  var bloom = document.getElementById("blooming");
+  document.getElementById("bloomSvg").innerHTML = buildFlowerSVG(answers, 170, false);
+  bloom.style.display = "block";
+  bloom.scrollIntoView({behavior:"smooth", block:"center"});
+  setTimeout(function(){
+    bloom.style.display = "none";
+    showResult();
+  }, 2700);
+}
+
+function showResult(){
+  var res = document.getElementById("result");
+  document.getElementById("firstImpression").textContent = firstImpressionText();
+  document.getElementById("bigFlower").innerHTML = buildFlowerSVG(answers, 320, true);
+
+  var wrap = document.getElementById("readingCards");
+  wrap.innerHTML = "";
+  ASPECTS.forEach(function(a, i){
+    var s = answers[i];
+    var isHigh = s >= 2;
+    var card = document.createElement("article");
+    card.className = "reading-card";
+    var top = document.createElement("div"); top.className="reading-top";
+    var d = document.createElement("span"); d.className="dot"; d.style.background = (s===0? a.pale : a.color);
+    var h = document.createElement("h4"); h.textContent = a.name;
+    var tag = document.createElement("span"); tag.className="state-tag";
+    tag.textContent = a.state[3 - s];
+    tag.style.background = "#fdf6e3"; tag.style.color = "#7a5f4a"; tag.style.border = "1px solid var(--sand-soft)";
+    top.appendChild(d); top.appendChild(h); top.appendChild(tag);
+    card.appendChild(top);
+
+    var p1 = document.createElement("p"); p1.textContent = a.empathy; card.appendChild(p1);
+    var p2 = document.createElement("p"); p2.textContent = isHigh ? a.readHigh : a.readLow; card.appendChild(p2);
+    if(isHigh){
+      var p3 = document.createElement("p");
+      p3.textContent = "この花びらは、今のあなたの支えになっているところかもしれません。どうぞ大切にしてあげてくださいね。";
+      card.appendChild(p3);
+    } else {
+      var p4 = document.createElement("p");
+      p4.textContent = "ここは、これからそっとお水をあげていきたい花びらです。急がなくて大丈夫ですよ。";
+      card.appendChild(p4);
+    }
+    var care = document.createElement("div"); care.className="care";
+    var cl = document.createElement("span"); cl.className="care-label"; cl.textContent = "ちいさな労り提案";
+    var cp = document.createElement("p"); cp.textContent = isHigh ? a.careHigh : a.careLow;
+    care.appendChild(cl); care.appendChild(cp); card.appendChild(care);
+    wrap.appendChild(card);
+  });
+
+  // Today's action: from the quietest petal
+  var minIdx = 0; answers.forEach(function(v,i){ if(v<answers[minIdx]) minIdx=i; });
+  document.getElementById("todayAction").textContent = ASPECTS[minIdx].action;
+
+  var highNames = ASPECTS.filter(function(a,i){return answers[i]>=2;}).map(function(a){return a.name;});
+  var fuji = "あなたの花、とても素敵でした。";
+  if(highNames.length){
+    fuji += "「"+highNames.slice(0,2).join("」と「")+"」の花びらが、あなたを支えてくれているようです。";
+  }
+  fuji += "静かな花びらがあったとしても、それは花が休んでいるだけ。あなたは今日まで、本当によくがんばってこられました。この花の姿を眺めながら、ほんの少しでも自分を労わる時間を持っていただけたらうれしいです。また季節が変わったら、新しい花を見に来てくださいね。";
+  document.getElementById("fujiMessage").textContent = fuji;
+
+  res.style.display = "block";
+  res.scrollIntoView({behavior:"smooth", block:"start"});
+}
+
+document.getElementById("retryBtn").addEventListener("click", function(){
+  answers = new Array(ASPECTS.length).fill(null);
+  current = 0; advancing = false;
+  document.getElementById("result").style.display = "none";
+  document.getElementById("top").scrollIntoView({behavior:"smooth"});
+  quizEl.style.display = "block";
+  renderQuestion();
+  setTimeout(function(){ quizEl.scrollIntoView({behavior:"smooth", block:"start"}); }, 350);
+});
+
+renderLive();
+})();
+</script>
+</body>
 </html>
