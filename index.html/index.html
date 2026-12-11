@@ -229,6 +229,12 @@ footer p{margin:4px 0}
       <a class="btn btn-ghost" href="https://selfeel-2026.jimdofree.com/" target="_blank" rel="noopener">セルフィール新宿のサイトを見る</a>
     </div>
 
+    <div class="rt-reaction" id="rt-reaction">
+  <p>今の自分の花を見て、いかがでしたか？</p>
+  <div class="rt-btns"><button type="button" data-rt-label="今の自分が見えた">今の自分が見えた</button><button type="button" data-rt-label="ほっとした">ほっとした</button><button type="button" data-rt-label="元気が出た">元気が出た</button><button type="button" data-rt-label="ピンとこなかった">ピンとこなかった</button></div>
+  <p class="rt-thanks" hidden></p>
+</div>
+
     <div class="retry-wrap">
       <button class="btn btn-sand" id="retryBtn" type="button" style="max-width:320px;margin:0 auto">もう一度やってみる</button>
     </div>
@@ -575,6 +581,167 @@ document.getElementById("retryBtn").addEventListener("click", function(){
 });
 
 renderLive();
+})();
+</script>
+<style>
+/* 反応の記録：体験後の反応ボタン */
+.rt-reaction{margin:34px auto 8px;text-align:center}
+.rt-reaction p{margin:0 0 14px;font-size:.95rem;line-height:1.9}
+.rt-reaction .rt-btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.rt-reaction button{min-height:46px;padding:8px 20px;border-radius:999px;
+  border:1px solid var(--line,rgba(150,130,105,.5));
+  background:var(--card,rgba(255,255,255,.08));color:inherit;
+  font:inherit;font-size:.95rem;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rt-reaction button.rt-chosen{background:var(--sand-soft,#f3e3bd);border-color:rgba(217,108,44,.6)}
+.rt-reaction button:disabled{opacity:.55;cursor:default}
+.rt-reaction button.rt-chosen:disabled{opacity:1}
+.rt-reaction .rt-thanks{margin:16px 0 0;font-size:.92rem;line-height:1.9}
+</style>
+<!-- rt-reaction-tracking -->
+<script>
+(function () {
+"use strict";
+
+/* ===== 反応の記録（閲覧・再生・いいね・反応）=====
+   数だけを記録します。個人情報は送りません。
+   送信に失敗してもページの動きには影響しません。 */
+var RT_URL = "https://script.google.com/macros/s/AKfycbwjqPciyK083tSIHRThsHAlGMXj3nI42kS1mHvuTkOpS_eGZCA6yJPuhFi0HkbxIWlVSw/exec";
+var RT_PAGE = "セルフラワー";
+function rtSend(kind, target) {
+  try {
+    var body = JSON.stringify({ type: "event", page: RT_PAGE, kind: kind, target: target || "" });
+    if (navigator.sendBeacon) {
+      navigator.sendBeacon(RT_URL, new Blob([body], { type: "text/plain" }));
+    } else {
+      fetch(RT_URL, { method: "POST", mode: "no-cors",
+        headers: { "Content-Type": "text/plain" }, body: body }).catch(function () {});
+    }
+  } catch (e) { /* 記録できなくても何もしない */ }
+}
+rtSend("view", "");
+
+/* 体験後の反応ボタン（1回の体験で1回まで） */
+var rtBox = document.getElementById("rt-reaction");
+if (rtBox) {
+  var rtThanks = rtBox.querySelector(".rt-thanks");
+  rtBox.querySelectorAll("button[data-rt-label]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var label = btn.getAttribute("data-rt-label");
+      rtBox.querySelectorAll("button").forEach(function (b) { b.disabled = true; });
+      btn.classList.add("rt-chosen");
+      rtThanks.textContent = (label === "ピンとこなかった") ? "教えてくれてありがとうございます。次はもっと合うものをお届けしますね。" : "教えてくれてありがとうございます。ミニふじくん、喜んでいます。";
+      rtThanks.hidden = false;
+      rtSend("reaction", "セルフラワー：" + label);
+    });
+  });
+
+  var rtRetry = document.getElementById("retryBtn");
+  if (rtRetry) rtRetry.addEventListener("click", function () {
+    rtBox.querySelectorAll("button").forEach(function (b) {
+      b.disabled = false; b.classList.remove("rt-chosen");
+    });
+    rtThanks.hidden = true;
+  });
+
+}
+
+})();
+</script>
+
+<style>
+/* SNSシェアボタン */
+.rt-share{max-width:36em;margin:44px auto 8px;padding:24px 20px 20px;text-align:center}
+.rt-share p{margin:0 0 16px;font-size:.95rem;line-height:2;opacity:.85}
+.rt-share-btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.rt-share-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  min-height:48px;padding:9px 22px;border-radius:999px;font:inherit;font-size:.95rem;
+  font-weight:700;letter-spacing:.03em;cursor:pointer;text-decoration:none;
+  -webkit-tap-highlight-color:transparent;transition:transform .15s,opacity .2s;
+  border:1.5px solid var(--line,var(--card-border,rgba(150,130,105,.5)));
+  background:var(--card,rgba(255,255,255,.08));color:inherit}
+.rt-share-btn:active{transform:scale(.96)}
+.rt-share-main{border-color:var(--sand,#e3b96f);background:var(--sand-soft,rgba(227,185,111,.18))}
+.rt-share-line{border-color:rgba(6,199,85,.55);color:#06a34a}
+.rt-share-x{border-color:rgba(120,120,120,.55)}
+</style>
+<!-- rt-share-buttons -->
+<script>
+(function () {
+"use strict";
+
+/* ===== SNSシェアボタン ===== */
+var SHARE_TEXT = "今の自分を花の姿で見てみる、セルフラワー";
+var SHARE_URL = "https://selfeelshinjuku.github.io/selflower-05.5/";
+var SHARE_TITLE = "セルフラワー｜セルフィール新宿";
+
+var box = document.createElement("div");
+box.className = "rt-share";
+box.innerHTML =
+  "<p>よかったら、シェアしてね。</p>" +
+  '<div class="rt-share-btns">' +
+    '<button type="button" class="rt-share-btn rt-share-main">シェアする</button>' +
+    '<a class="rt-share-btn rt-share-line" target="_blank" rel="noopener" href="' +
+      "https://social-plugins.line.me/lineit/share?url=" + encodeURIComponent(SHARE_URL) +
+      '">LINE</a>' +
+    '<a class="rt-share-btn rt-share-x" target="_blank" rel="noopener" href="' +
+      "https://twitter.com/intent/tweet?text=" + encodeURIComponent(SHARE_TEXT) +
+      "&url=" + encodeURIComponent(SHARE_URL) +
+      '">X</a>' +
+  "</div>";
+
+var anchor = document.querySelector("footer");
+if (anchor && anchor.parentNode) {
+  anchor.parentNode.insertBefore(box, anchor);
+} else {
+  document.body.appendChild(box);
+}
+
+var mainBtn = box.querySelector(".rt-share-main");
+mainBtn.addEventListener("click", function () {
+  if (navigator.share) {
+    navigator.share({ title: SHARE_TITLE, text: SHARE_TEXT, url: SHARE_URL })
+      .catch(function () { /* キャンセル時は何もしない */ });
+    return;
+  }
+  /* 共有シートが無い環境ではリンクコピー */
+  var done = function () {
+    mainBtn.textContent = "コピーしました";
+    setTimeout(function () { mainBtn.textContent = "シェアする"; }, 2000);
+  };
+  var text = SHARE_TEXT + " " + SHARE_URL;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done).catch(function () {});
+  } else {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); done(); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+});
+
+})();
+</script>
+
+<!-- 先頭に戻るボタン（常時表示・半透明） -->
+<style>
+.rt-topbtn{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:999;width:48px;height:48px;border-radius:50%;border:1px solid rgba(227,185,111,.55);background:rgba(255,253,248,.72);color:#5b4636;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.14);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);padding:0;-webkit-tap-highlight-color:transparent}
+.rt-topbtn:active{transform:scale(.94)}
+.rt-topbtn svg{width:22px;height:22px;display:block}
+</style>
+<button type="button" class="rt-topbtn" id="rtTopBtn" aria-label="先頭に戻る" title="先頭に戻る"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg></button>
+<script>
+(function(){
+  var b=document.getElementById("rtTopBtn");
+  if(!b)return;
+  b.addEventListener("click",function(){
+    var reduce=false;
+    try{reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;}catch(e){}
+    window.scrollTo({top:0,behavior:reduce?"auto":"smooth"});
+  });
 })();
 </script>
 </body>
